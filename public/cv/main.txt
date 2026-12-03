@@ -1,33 +1,44 @@
 Eddy Zhang
-AI Agent Engineer | eddy.zhang24@gmail.com | (+86) 173 6813 9916
+AI Agent Engineer | eddy.zhang24@gmail.com | +61 0468 761 056
 linkedin.com/in/eddy-shousen-zhang | github.com/ShousenZHANG | eddyzhang.me
 
 Summary
-AI Agent engineer building LLM agents with Python, LangChain and LangGraph - RAG, tool calling/MCP and NL2SQL with validation loops. Java backend background; 100+ merged PRs to Dify and Haystack; builds with Claude Code and Codex.
+AI Agent Engineer shipping enterprise agents on the Microsoft stack – Copilot Studio, Dataverse and Power Automate – and building LLM agents in Python with LangChain and LangGraph: RAG that cites its sources and NL2SQL with validation loops. Java backend background; 100+ merged PRs to Dify and Haystack; builds with Claude Code and Codex.
 
 Professional Experience
 
-Junior Integration & Automation Analyst (Fixed-term Contract) | Corrs Chambers Westgarth - top-tier Australian independent law firm, ~2,000 staff | Sydney, Australia | Mar 2026 - Jul 2026
+Junior Integration & Automation Analyst (Fixed-term Contract) | Corrs Chambers Westgarth - top-tier Australian independent law firm | Sydney, Australia | Mar 2026 - Jul 2026
+- Led end-to-end architecture of a trusted knowledge-management agent: chose the Microsoft stack and designed the Dataverse data model and ingestion workflows that make every stored answer verifiable.
+- Engineered reusable agent Skills shared across the firm's Copilot Studio agents, consolidating retrieval logic so each query loads only the context it needs rather than the full knowledge set.
+- Delivered and piloted the agent across five platforms – ServiceNow, SharePoint, Loop, NetDocs and Intapp – letting staff query trusted knowledge and submit articles through an AI-assisted review flow.
+- Built a daily agent flow calling the Boomi API to pull production logs, AI-analyse failures and route findings to the support team – replacing ~30 minutes of daily manual triage.
+- Prototyped natural-language creation of Boomi integration flows from a Copilot agent: payroll staff describe a need and the agent builds the flow, database connection and a simple front end via the Boomi Flow API.
 
-IT Support Ticket Agent | GPT, Claude, LangChain, Milvus, MongoDB
-- Built a LangChain RAG pipeline over SOPs, architecture docs, incident reviews and past tickets, embedded into Milvus with versioned incremental sync so the knowledge base tracks system and rule changes.
-- Integrated 10+ standardised troubleshooting tools - link tracing, monitoring, API health, SAP node and permission checks - so the agent diagnoses issues from live operational data.
-- Layered metadata filters (system module, error type, compliance level) on semantic search to block look-alike matches from the wrong system; scenario-specific system prompts cover routine, peak-hour, root-cause and compliance cases.
-- Curbed hallucination with fact checking and source attribution to document, section and related tickets; per-ticket MongoDB memory reloads checked nodes and conclusions across turns.
-- Moved common tickets from manual multi-system triage to agent-led diagnosis that staff only verify; unresolved issues become compliant ticket drafts, filed after human confirmation with the full trace attached.
-
-NL2SQL Analytics Agent | GPT, Claude, LangGraph, Milvus, Elasticsearch, MySQL
-- Built a config-driven metadata layer (tables, fields, metric definitions, enum values) indexed in Milvus for meaning and Elasticsearch for exact field values, with parallel hybrid recall alongside MySQL in a traceable LangGraph workflow.
-- Closed a generate-validate-repair loop - SQL constrained to the recalled schema, checked with EXPLAIN and fixed by feeding errors back to the model - turning day-long data-team queues into minute-level self-service queries.
+AI Engineer (Volunteer) | Stepping Stone House - Australian non-profit | Sydney, Australia | Jul 2026 - Aug 2026
+- Built and published two Copilot Studio agents now used by 10+ staff, grounding answers in curated Markdown knowledge via MCP tool calls and purpose-built agent Skills.
+- Built a C#/Python desktop tool converting 15+ document, audio and web formats into agent-ready Markdown via MarkItDown, faster-whisper and Playwright, powering the agents' curated knowledge base.
+- Automated audit archiving of Teams AI meeting notes: a weekly Power Automate workflow pulls ~10 meetings' notes via the Microsoft Graph meeting AI insights API, converts them to Word and files them in SharePoint.
 
 Software Engineer (Java Backend) | Newtouch Software Co., Ltd. - banking client's core business platform | Shanghai, China | Aug 2022 - Apr 2023
 - Delivered integration-tested Java CRUD APIs (Spring Boot, MyBatis, Oracle) for insurance policy, document and product-configuration modules in a 20-person agile team.
 - Extended the modular framework with reusable components and extension points, so new insurance scenarios ship by implementing extension points rather than changing platform code.
 - Tuned high-concurrency queries with multi-level Redis caching and execution-plan optimisation; built RESTful cross-system interfaces and a MinIO file tool with tiered download and read-only preview permissions.
 
+Projects
+
+IT Support Ticket Agent | Python, LangChain, Milvus, MongoDB, GPT, Claude
+- Built a LangChain RAG pipeline over SOPs, architecture docs, incident reviews and past tickets, embedded into Milvus with versioned incremental sync so the knowledge base tracks system and rule changes.
+- Integrated 10+ standardised troubleshooting tools – link tracing, monitoring, API health, SAP node and permission checks – so the agent diagnoses issues from live operational data.
+- Layered metadata filters (system module, error type, compliance level) on semantic search to block look-alike matches from the wrong system; curbed hallucination with fact checking and source attribution to document, section and related tickets.
+- Per-ticket MongoDB memory reloads checked nodes and conclusions across turns; unresolved issues become compliant ticket drafts, filed after human confirmation with the full trace attached.
+
+NL2SQL Analytics Agent | Python, LangGraph, Milvus, Elasticsearch, MySQL, GPT, Claude
+- Built a config-driven metadata layer (tables, fields, metric definitions, enum values) indexed in Milvus for meaning and Elasticsearch for exact field values, with parallel hybrid recall alongside MySQL in a traceable LangGraph workflow.
+- Closed a generate-validate-repair loop – SQL constrained to the recalled schema, checked with EXPLAIN and fixed by feeding errors back to the model – turning day-long data-team queues into minute-level self-service queries.
+
 Open Source
 
-Contributor - Dify & Haystack | Agentic LLM & RAG frameworks | Aug 2026 - Present
+Contributor – Dify & Haystack | Agentic LLM & RAG frameworks | Aug 2026 - Present
 - Merged 100+ maintainer-reviewed PRs into Dify (150k+ stars, 91 PRs) and Haystack (26k+ stars, 14 PRs).
 - Migrated Dify's API request validation to Pydantic models; fixed Haystack's embedding-based splitter leaving a short trailing chunk unmerged; extended strict mypy checks across test suites.
 - Worked test-first with Claude Code: failing test first, then the fix, a local CI run and line-by-line self-review.
@@ -39,13 +50,15 @@ Suzhou Institute of Technology, Jiangsu University of Science and Technology - B
 
 Skills & Certifications
 AI & Agents: LangChain, LangGraph, RAG, Function Calling, MCP, NL2SQL, Prompt & Context Engineering, Guardrails
+Microsoft 365: Microsoft 365 Copilot, Copilot Studio (Agents, Flows, Skills), Power Automate, Power Apps, Dataverse, Microsoft Graph
 Retrieval & Data: Embeddings, Milvus, Elasticsearch, Hybrid Retrieval, MySQL, MongoDB, Oracle, SQL
-Engineering: Python (Pydantic, pytest, mypy), Java, Spring Boot, MyBatis, Redis, RabbitMQ, Docker, Linux
-AI Dev Tools: Claude Code, Codex - test-first development and line-by-line code review
-Certifications: Claude Certified Architect - Foundations | Microsoft Certified: AI Agent Builder Associate
+Engineering: Python (Pydantic, pytest, mypy), Java, Spring Boot, MyBatis, C#, Redis, RabbitMQ, Docker, Linux
+Integration: Boomi, ServiceNow, REST APIs
+AI Dev Tools: Claude Code, Codex – test-first development and line-by-line code review
+Certifications: Claude Certified Architect – Foundations | Microsoft Certified: AI Agent Builder Associate
 
 Work Rights
 485 Graduate Work Visa with full work rights in Australia, valid until 4 Sep 2027. No sponsorship needed.
 
 Availability
-The Corrs contract ended in July 2026; available now.
+Based in Sydney; the Stepping Stone House role ended in August 2026. Available now.

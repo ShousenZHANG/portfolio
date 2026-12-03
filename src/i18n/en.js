@@ -2,11 +2,12 @@
  * English dictionary. Its single source of truth is the English CV
  * (public/files/Eddy_Zhang_CV.pdf, text in public/cv/main.txt): every date,
  * title and figure on this page must be one that CV states. The Chinese page
- * follows the Chinese CV the same way, and the two CVs differ on purpose
- * (the Corrs role is dated and titled differently in each), so do not copy a
- * date or figure across from zh.js. Structure stays isomorphic with zh.js;
- * check-i18n-parity enforces it, and test/i18n/cv-grounding.test.mjs checks
- * every date and figure here against main.txt.
+ * follows the Chinese CV the same way, and the two differ on purpose: here
+ * Corrs is the Microsoft 365 agent work and the two LangChain builds are
+ * unattributed Projects, while zh.js puts both builds under Corrs. Never copy
+ * a date, figure or attribution across. check-i18n-parity enforces the shared
+ * shape; test/i18n/cv-grounding.test.mjs checks every date and figure here
+ * against main.txt.
  *
  * Punctuation is load-bearing: em dashes (—), en dashes (–) in date ranges,
  * middle dots (·), ellipses (…) and curly apostrophes (’) are the exact
@@ -28,8 +29,8 @@
 // Contact data surfaces in three places (Contact rows, Footer links, E.D.'s
 // failure message) — one source here so the zh wave swaps it exactly once.
 const EMAIL = "eddy.zhang24@gmail.com";
-const PHONE_DISPLAY = "(+86) 173 6813 9916";
-const PHONE_HREF = "tel:+8617368139916";
+const PHONE_DISPLAY = "+61 0468 761 056";
+const PHONE_HREF = "tel:+610468761056";
 
 export const en = {
     // App chrome + shared atoms (App skip link/loader, ErrorBoundary,
@@ -62,7 +63,7 @@ export const en = {
     },
 
     hero: {
-        eyebrow: "AI Agent Engineer · RAG & NL2SQL · Sydney",
+        eyebrow: "AI Agent Engineer · Copilot Studio · LangGraph · Sydney",
         // Word array for the masked stagger — `sig` marks the decode word,
         // `br` breaks the line after it. headlineAria must always read as the
         // assembled sentence (it is the h1's accessible name). "verifiable"
@@ -78,7 +79,7 @@ export const en = {
         // Recruiters scan, and ATS filters run keywords first — so every term a
         // JD would carry is spelled out in plain text here: agent, LangChain,
         // LangGraph, RAG, Milvus, Elasticsearch, NL2SQL.
-        lead: "At Corrs Chambers Westgarth, a law firm of ~2,000 staff, I\u00A0built an IT support ticket agent and an NL2SQL analytics agent — LangChain and LangGraph, with hybrid recall across Milvus, Elasticsearch and MySQL. Every answer cites its source; every SQL query is checked before it runs.",
+        lead: "At Corrs Chambers Westgarth I led a trusted knowledge agent on the Microsoft stack — Copilot Studio, Dataverse and Power Automate — piloted across five enterprise platforms. In Python I build LangChain and LangGraph agents: RAG that cites its sources, NL2SQL that checks its SQL before it\u00A0runs.",
         ctaPrimary: "Try the live AI matcher",
         ctaCv: "Download CV",
         // The CV pair is locale DATA, not an asset constant — the zh entry
@@ -95,13 +96,13 @@ export const en = {
 
     counter: {
         // Numbers stay data — CountUp animates `value`, `suffix` renders raw.
-        // Scope, not results — the CV states no outcome percentages. ~2,000 is
-        // the firm the agents serve; 2 the agents built there; 10+ the
-        // troubleshooting tools wired in; 100+ merged PRs (the CV's own total).
+        // Each is a CV line: the five platforms the Corrs knowledge agent was
+        // piloted across; the two Copilot Studio agents published at Stepping
+        // Stone House and the 10+ staff using them; 100+ merged PRs.
         items: [
-            { value: 2000, prefix: "~", suffix: "", label: "Staff Served by My Agents" },
-            { value: 2, prefix: "", suffix: "", label: "Enterprise Agents Built" },
-            { value: 10, prefix: "", suffix: "+", label: "Systems Wired to Agents" },
+            { value: 5, prefix: "", suffix: "", label: "Enterprise Platforms Unified" },
+            { value: 2, prefix: "", suffix: "", label: "Copilot Agents Published" },
+            { value: 10, prefix: "", suffix: "+", label: "Staff Using My Agents" },
             { value: 100, prefix: "", suffix: "+", label: "Open-source PRs Merged" },
         ],
     },
@@ -281,15 +282,23 @@ export const en = {
         // to them instead of restating their mechanics and figures.
         cards: [
             {
+                title: "AI Engineer (Volunteer) — Stepping Stone House",
+                date: "Jul 2026 – Aug 2026",
+                responsibilities: [
+                    "Published two Copilot Studio agents now used by 10+ staff, grounded in curated Markdown knowledge through MCP tool calls and purpose-built agent Skills.",
+                    "Automated audit archiving of Teams AI meeting notes: a weekly Power Automate flow pulls them through the Microsoft Graph meeting AI insights API and files them in SharePoint.",
+                ],
+                projects: [1],
+            },
+            {
                 title: "Junior Integration & Automation Analyst (Fixed-term) — Corrs Chambers Westgarth",
                 date: "Mar 2026 – Jul 2026",
-                // Scope only — the mechanics live once, in Selected Work,
-                // which these cards link to.
                 responsibilities: [
-                    "Built two LLM agents for a law firm of ~2,000 staff: an IT support ticket agent and an NL2SQL analytics agent.",
-                    "Hallucination control across both: scenario-specific system prompts, fact checking and source attribution, and SQL constrained to the recalled schema and checked with EXPLAIN.",
+                    "Led the architecture of a trusted knowledge-management agent on Copilot Studio and Dataverse, piloted across five platforms.",
+                    "Built a daily agent flow that pulls production logs through the Boomi API, AI-analyses failures and routes findings to support — replacing ~30 minutes of manual triage a day.",
+                    "Prototyped natural-language creation of Boomi integration flows: payroll staff describe a need and a Copilot agent builds the flow, database connection and a simple front end.",
                 ],
-                projects: [0, 1],
+                projects: [0],
             },
             {
                 title: "Master of Information Technology — UNSW Sydney",
@@ -306,7 +315,7 @@ export const en = {
                 responsibilities: [
                     "Integration-tested Java CRUD APIs (Spring Boot, MyBatis, Oracle) for a bank’s core business platform, in a 20-person agile team.",
                 ],
-                projects: [2],
+                projects: [4],
             },
             {
                 title: "Bachelor of Engineering (Mechatronic) — Suzhou Institute of Technology, Jiangsu University of Science and Technology",
@@ -331,10 +340,52 @@ export const en = {
         // render-time highlight markers.
         projects: [
             {
-                title: "IT Support Ticket Agent",
+                title: "Trusted Knowledge Agent",
                 meta: "Corrs Chambers Westgarth · Mar 2026 – Jul 2026",
                 description:
-                    "IT support for a law firm of ~2,000 staff: a {LangChain} RAG pipeline over SOPs, architecture docs, incident reviews and past tickets, embedded into {Milvus} with versioned incremental sync. Metadata filters keep look-alike matches from the wrong system out, and the agent calls {10+ standardised tools} — link tracing, monitoring, API health, SAP node and permission checks — to diagnose from live operational data.",
+                    "A knowledge-management agent for the firm on the {Microsoft stack}. I led the architecture end to end: the {Dataverse data model} and ingestion workflows that make every stored answer verifiable, and {reusable agent Skills} shared across the firm’s {Copilot Studio} agents, so each query loads only the context it needs rather than the full knowledge set.",
+                lead: { from: "Knowledge across five platforms", to: "One agent, every answer verifiable" },
+                outcomes: [
+                    "Delivered and piloted across ServiceNow, SharePoint, Loop, NetDocs and Intapp",
+                    "Staff query trusted knowledge and submit articles through an AI-assisted review flow",
+                ],
+                diagram: {
+                    label: "Knowledge flow",
+                    steps: [
+                        { t: "Five source platforms", chips: ["ServiceNow", "SharePoint", "Loop", "NetDocs", "Intapp"] },
+                        { t: "Ingestion workflows", d: "Every stored answer kept verifiable" },
+                        { t: "Dataverse data model", d: "The store the agent answers from" },
+                        { t: "Copilot Studio agent", chips: ["Agent Skills"], d: "Each query loads only the context it needs" },
+                        { t: "Trusted answers, AI-assisted review", d: "Staff query knowledge and submit articles", end: true },
+                    ],
+                },
+            },
+            {
+                title: "Copilot Agents for a Non-profit",
+                meta: "Stepping Stone House · Jul 2026 – Aug 2026",
+                description:
+                    "Two {Copilot Studio} agents now used by 10+ staff, grounded in curated Markdown knowledge through {MCP tool calls} and purpose-built agent Skills. The knowledge base comes from a {C#/Python desktop tool} that converts 15+ document, audio and web formats into agent-ready Markdown with MarkItDown, faster-whisper and Playwright.",
+                lead: { from: "Files in 15+ formats", to: "Agent-ready knowledge, used by 10+ staff" },
+                outcomes: [
+                    "Two agents built and published, grounded in curated knowledge rather than model memory",
+                    "A weekly Power Automate flow archives Teams AI meeting notes to SharePoint for audit",
+                ],
+                diagram: {
+                    label: "Knowledge pipeline",
+                    steps: [
+                        { t: "Source files", d: "Documents, audio and web pages — 15+ formats" },
+                        { t: "Desktop converter", chips: ["MarkItDown", "faster-whisper", "Playwright"] },
+                        { t: "Curated Markdown", d: "The agents’ curated knowledge base" },
+                        { t: "Copilot Studio agents", chips: ["MCP", "Agent Skills"] },
+                        { t: "Grounded answers", d: "Used by 10+ staff", end: true },
+                    ],
+                },
+            },
+            {
+                title: "IT Support Ticket Agent",
+                meta: "LangChain · Milvus · MongoDB",
+                description:
+                    "An IT support agent: a {LangChain} RAG pipeline over SOPs, architecture docs, incident reviews and past tickets, embedded into {Milvus} with versioned incremental sync. Metadata filters keep look-alike matches from the wrong system out, and the agent calls {10+ standardised tools} — link tracing, monitoring, API health, SAP node and permission checks — to diagnose from live operational data.",
                 // The shift the project made, in the CV's own terms: it states
                 // no percentages, so the focal element is before → after.
                 lead: { from: "Manual triage, system by system", to: "Agent diagnoses, staff verify" },
@@ -355,12 +406,12 @@ export const en = {
             },
             {
                 title: "NL2SQL Analytics Agent",
-                meta: "Corrs Chambers Westgarth · Mar 2026 – Jul 2026",
+                meta: "LangGraph · Milvus · Elasticsearch · MySQL",
                 description:
                     "A config-driven metadata layer — tables, fields, metric definitions, enum values — indexed in {Milvus} for meaning and {Elasticsearch} for exact field values, recalled in parallel alongside {MySQL} inside a traceable {LangGraph} workflow. SQL is constrained to the recalled schema, checked with {EXPLAIN} and repaired by feeding the error back to the model.",
                 lead: { from: "Day-long data-team queues", to: "Minute-level self-service" },
                 outcomes: [
-                    "Staff ask in plain language instead of filing a request and waiting for the data team",
+                    "Questions asked in plain language instead of a request queued for the data team",
                     "Generate–validate–repair loop: SQL may only use recalled fields, and an EXPLAIN failure goes back to the model to fix",
                 ],
                 diagram: {
@@ -401,7 +452,7 @@ export const en = {
     skills: {
         title: "Skill Constellation",
         sub: "04 / Stack",
-        lead: "The agent and backend stack I work with, mapped by how it connects — LangChain and LangGraph orchestrate, Milvus, Elasticsearch and MySQL retrieve, Python and Java carry it. Hover or tap a node to trace its links; select one to see where I used it.",
+        lead: "The agent stack I work with, mapped by how it connects — Copilot Studio, Dataverse and Power Automate on the Microsoft side; LangChain and LangGraph with Milvus, Elasticsearch and MySQL on the Python side. Hover or tap a node to trace its links; select one to see where I used it.",
         graphAria: "Interactive skills graph",
         // `category` is the localised cats label for the node's cluster.
         nodeAria: (label, category) => `${label}, ${category}`,
@@ -414,37 +465,38 @@ export const en = {
         hint: "Click any node to see the projects, roles and platforms behind each skill.",
         // Keys mirror the cats in data/skillGraph.js (structure, not copy).
         cats: {
+            ms: "Microsoft 365",
             agent: "Agents & LLMs",
             retrieval: "Retrieval & Data",
             eng: "Python & Java",
-            mw: "Middleware",
-            ops: "Deployment",
+            infra: "Infrastructure",
         },
         // Keyed by node id. Labels are product names; the `used` evidence
         // lines are prose and get written per locale. Geometry, categories and
         // edges live in data/skillGraph.js.
         nodes: {
+            copilotstudio: { label: "Copilot Studio", used: ["Corrs — trusted knowledge agent and reusable agent Skills", "Stepping Stone House — two published agents"] },
+            m365copilot: { label: "M365 Copilot", used: ["Teams AI meeting notes via the Graph meeting AI insights API"] },
+            pautomate: { label: "Power Automate", used: ["Weekly meeting-notes archiving flow", "Corrs daily log-triage agent flow"] },
+            powerapps: { label: "Power Apps", used: ["Power Platform alongside Copilot Studio and Dataverse"] },
+            dataverse: { label: "Dataverse", used: ["Corrs — the knowledge agent’s data model", "Ingestion workflows that keep answers verifiable"] },
             langchain: { label: "LangChain", used: ["Ticket agent — RAG pipeline and agent core", "Tool calling across 10+ troubleshooting tools"] },
             langgraph: { label: "LangGraph", used: ["NL2SQL agent — traceable workflow", "Generate–validate–repair loop"] },
             rag: { label: "RAG", used: ["Semantic search + metadata filters", "Answers cite document, section and tickets"] },
             nl2sql: { label: "NL2SQL", used: ["Day-long queues → minute-level self-service", "SQL constrained to the recalled schema"] },
             prompt: { label: "Prompt Eng.", used: ["Scenario-specific system prompts", "Fact checking and source attribution"] },
-            tools: { label: "Agent Tools", used: ["Function calling and MCP", "Link tracing, monitoring, API health, SAP checks"] },
+            tools: { label: "Agent Tools", used: ["MCP tool calls in the Stepping Stone House agents", "Function calling — link tracing, monitoring, SAP checks"] },
             embedding: { label: "Embedding", used: ["SOPs, docs and past tickets vectorised", "Warehouse metadata vectorised"] },
             milvus: { label: "Milvus", used: ["Ticket knowledge base, versioned sync", "Field and metric semantic index"] },
             es: { label: "Elasticsearch", used: ["Exact field-value index", "One leg of the hybrid recall"] },
             mysql: { label: "MySQL", used: ["Hybrid recall — structured queries"] },
             mongodb: { label: "MongoDB", used: ["Per-ticket conversation memory", "Checked nodes and conclusions reloaded"] },
-            java: { label: "Java", used: ["Banking platform — insurance policy, document and product APIs"] },
+            java: { label: "Java", used: ["Banking platform — insurance policy, document and product APIs", "MyBatis and Oracle persistence"] },
             springboot: { label: "Spring Boot", used: ["Banking platform — integration-tested CRUD APIs"] },
             python: { label: "Python", used: ["Agent pipelines in LangChain and LangGraph", "Pydantic, pytest and mypy in Dify and Haystack PRs"] },
-            mybatis: { label: "MyBatis", used: ["Banking platform persistence layer"] },
-            oracle: { label: "Oracle", used: ["Banking platform database"] },
             redis: { label: "Redis", used: ["Multi-level caching for high-concurrency queries"] },
             rabbitmq: { label: "RabbitMQ", used: ["Reliable, idempotent messaging"] },
-            minio: { label: "MinIO", used: ["File tool with tiered download and read-only preview"] },
             docker: { label: "Docker", used: ["Containerised deployment"] },
-            linux: { label: "Linux", used: ["Deploys his own services end to end"] },
         },
     },
 

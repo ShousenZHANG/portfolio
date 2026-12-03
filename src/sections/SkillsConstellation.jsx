@@ -1,13 +1,15 @@
 import { useRef, useState } from "react";
 import TitleHeader from "../components/TitleHeader.jsx";
 import { useInView } from "../hooks/useInView.js";
-import { dict } from "../i18n/index.js";
-import { SKILL_GRAPH as GRAPH } from "../data/skillGraph.js";
+import { dict, locale } from "../i18n/index.js";
+import { SKILL_GRAPHS } from "../data/skillGraph.js";
 import { mixedTrack } from "../lib/mixedTrack.jsx";
 
 // Skill graph — nodes carry a category, viewBox coords (100 x 76), and
 // the projects/experience that prove the skill. Edges link related work.
-// Geometry lives in data/skillGraph.js, copy in dict.skills.
+// Each page draws its own CV's graph: geometry in data/skillGraph.js, copy
+// in dict.skills.
+const GRAPH = SKILL_GRAPHS[locale];
 
 const CATS = Object.fromEntries(
     Object.entries(GRAPH.cats).map(([key, color]) => [key, { label: dict.skills.cats[key], color }])

@@ -14,7 +14,15 @@ import { zh } from "../src/i18n/zh.js";
 // maps over it, and a Chinese sentence does not split into the same number of
 // words as its English counterpart. Exempt the whole subtree, not just its
 // length — the per-index leaves diverge with it.
-const SUBTREE_EXEMPT = ["hero.headline"];
+//
+// experience.cards, showcase.projects, skills.cats and skills.nodes are exempt
+// for the same reason one level up: each page follows its own CV, and the
+// English CV has a different role list (Stepping Stone House), a different
+// project list (the Microsoft 365 work) and a different skill graph. Their
+// integrity is proven elsewhere: test/i18n/projects-copy.test.mjs checks each
+// locale's cards and projects against the shape the components read, and
+// test/i18n/skill-graph.test.mjs each graph against its own dictionary.
+const SUBTREE_EXEMPT = ["hero.headline", "experience.cards", "showcase.projects", "skills.cats", "skills.nodes"];
 const exempt = (key) => SUBTREE_EXEMPT.some((p) => key === p || key.startsWith(p + "["));
 
 // Content lists whose LENGTH is legitimately locale-shaped: the two CVs differ

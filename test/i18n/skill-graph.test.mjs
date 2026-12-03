@@ -1,13 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { SKILL_GRAPH, VIEWBOX } from '../../src/data/skillGraph.js';
+import { SKILL_GRAPHS, VIEWBOX } from '../../src/data/skillGraph.js';
 import { en } from '../../src/i18n/en.js';
 import { zh } from '../../src/i18n/zh.js';
 
-// One graph, two dictionaries. Parity proves the two dictionaries carry the
-// same keys; only this file proves those keys match the GRAPH — and that the
-// labels, at their real rendered size in each language, fit.
+// One graph per locale (each page follows its own CV). check-i18n-parity
+// exempts skills.cats / skills.nodes for that reason, so this file is what
+// proves each graph is whole against its own dictionary — and that the
+// labels, at their real rendered size, fit.
 
 const DICTS = { en, zh };
 
@@ -42,7 +43,7 @@ const discHits = (box, n) => {
 const boxesHit = (a, b) => a.l < b.r && b.l < a.r && a.t < b.b && b.t < a.b;
 
 for (const [locale, dict] of Object.entries(DICTS)) {
-  const graph = SKILL_GRAPH;
+  const graph = SKILL_GRAPHS[locale];
   const copy = dict.skills;
   const ids = graph.nodes.map((n) => n.id);
   const byId = Object.fromEntries(graph.nodes.map((n) => [n.id, n]));

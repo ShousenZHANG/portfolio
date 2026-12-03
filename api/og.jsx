@@ -23,9 +23,9 @@ export const config = { runtime: "edge" };
 const COPY = {
   en: {
     title: "Eddy Zhang",
-    subtitle: "AI Agent Engineer · RAG · NL2SQL",
+    subtitle: "AI Agent Engineer · Copilot Studio · LangGraph",
     urlLabel: "eddyzhang.me",
-    tagline: "LangChain · LangGraph · Milvus · LLM output you can verify",
+    tagline: "Copilot Studio · Dataverse · LangChain · LLM output you can verify",
   },
   zh: {
     title: "张守森",

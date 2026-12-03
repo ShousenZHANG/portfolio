@@ -69,8 +69,9 @@ for (const [locale, dict, persona, cvPath] of LOCALES) {
 }
 
 test('each page dates the Corrs role the way its own CV does', () => {
-  assert.equal(en.experience.cards[0].date, 'Mar 2026 – Jul 2026');
-  assert.equal(zh.experience.cards[0].date, '2025.07 – 2026.09');
+  const corrs = (d) => d.experience.cards.find((c) => c.title.includes('Corrs') || c.title.includes('科尔斯'));
+  assert.equal(corrs(en).date, 'Mar 2026 – Jul 2026');
+  assert.equal(corrs(zh).date, '2025.07 – 2026.09');
   assert.ok(PERSONA.includes('Mar 2026 – Jul 2026'));
   assert.ok(PERSONA_ZH.includes('2025.07–2026.09'));
 });

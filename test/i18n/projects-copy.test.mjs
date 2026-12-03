@@ -30,8 +30,8 @@ const braces = (s) => {
 for (const [locale, dict, cvPath] of LOCALES) {
   const projects = dict.showcase.projects;
 
-  test(`${locale}: three projects, each with copy and a drawable diagram`, () => {
-    assert.equal(projects.length, 3);
+  test(`${locale}: each project has copy and a drawable diagram`, () => {
+    assert.ok(projects.length >= 3);
     for (const proj of projects) {
       for (const key of ['title', 'meta', 'description']) {
         assert.ok(typeof proj[key] === 'string' && proj[key].length > 0, `${proj.title}: ${key}`);
@@ -69,5 +69,26 @@ for (const [locale, dict, cvPath] of LOCALES) {
         }
       }
     }
+  });
+}
+
+for (const [locale, dict] of LOCALES) {
+  test(`${locale}: experience cards carry the shape Experience.jsx reads`, () => {
+    const projects = dict.showcase.projects;
+    for (const card of dict.experience.cards) {
+      // Experience.jsx splits role / organisation on exactly " — ".
+      assert.equal(card.title.split(' — ').length, 2, `"${card.title}" needs one " — "`);
+      // The rail's year folio reads the first four-digit year.
+      assert.match(card.date, /\d{4}/, `${card.title}: date without a year`);
+      assert.ok(card.responsibilities.every((r) => typeof r === 'string'));
+      for (const i of card.projects) {
+        assert.ok(Number.isInteger(i) && projects[i], `${card.title}: links project ${i}, which does not exist`);
+      }
+    }
+  });
+
+  test(`${locale}: every project is reachable from the experience it belongs to, at most once`, () => {
+    const linked = dict.experience.cards.flatMap((c) => c.projects);
+    assert.equal(new Set(linked).size, linked.length, 'a project linked from two roles');
   });
 }

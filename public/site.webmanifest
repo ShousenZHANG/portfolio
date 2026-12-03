@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Eddy Zhang — AI Agent Engineer",
   "short_name": "Eddy Zhang",
-  "description": "Portfolio of Eddy Zhang, an AI agent engineer shipping enterprise RAG and NL2SQL agents — LLM output you can verify.",
+  "description": "Portfolio of Eddy Zhang, an AI agent engineer building Copilot Studio and LangGraph agents — LLM output you can verify.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

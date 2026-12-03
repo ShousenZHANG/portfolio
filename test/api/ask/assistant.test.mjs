@@ -27,12 +27,16 @@ test('persona contains the load-bearing facts', () => {
   assert.ok(PERSONA.includes('Claude Certified Architect'), 'Anthropic credential');
 });
 
-test('persona has no trace of the superseded Copilot Studio CV', () => {
-  // The page and the zh persona now tell one story; one stale line here and
-  // E.D. contradicts the page it sits on.
-  assert.ok(!/Copilot Studio|Stepping Stone|Joblit|Dataverse/.test(PERSONA));
-  const answers = STYLE_SHOTS.map((s) => s.assistant).join(String.fromCharCode(10));
-  assert.ok(!/Copilot Studio|Stepping Stone|Joblit|Dataverse/.test(answers));
+test('persona tells the English CV’s two tracks, and keeps the builds unattributed', () => {
+  assert.ok(PERSONA.includes('Copilot Studio'), 'the Microsoft 365 track');
+  assert.ok(PERSONA.includes('Stepping Stone House'), 'the volunteer role is back');
+  assert.ok(PERSONA.includes('+61 0468 761 056'), 'the CV lists only the Australian number');
+  assert.ok(!/\(\+86\)/.test(PERSONA), 'no mainland number on the English side');
+  // The LangChain builds carry no employer on the English page; E.D. must
+  // not reattach one.
+  assert.ok(/never guess/.test(PERSONA));
+  const shots = STYLE_SHOTS.map((s) => s.assistant).join(String.fromCharCode(10));
+  assert.ok(!/Corrs[^.]*(LangChain|NL2SQL|ticket agent)/.test(shots), 'no style shot puts the builds at Corrs');
 });
 
 test('persona forbids inventing the known unknowns', () => {
