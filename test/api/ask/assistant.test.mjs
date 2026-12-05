@@ -19,7 +19,6 @@ const httpErr = (status) => Object.assign(new Error(`HTTP ${status}`), { status 
 // ── persona sanity: the facts E.D. must know cold ─────────────
 
 test('persona contains the load-bearing facts', () => {
-  assert.ok(PERSONA.includes('4 September 2027'), 'visa expiry');
   assert.ok(PERSONA.includes('Mar 2026 – Jul 2026'), 'the Corrs dates as the English CV states them');
   assert.ok(PERSONA.includes('NL2SQL'), 'core skill');
   assert.ok(PERSONA.includes('eddy.zhang24@gmail.com'), 'contact');
@@ -29,7 +28,13 @@ test('persona contains the load-bearing facts', () => {
 
 test('persona tells the English CV’s two tracks, and keeps the builds unattributed', () => {
   assert.ok(PERSONA.includes('Copilot Studio'), 'the Microsoft 365 track');
-  assert.ok(PERSONA.includes('Stepping Stone House'), 'the volunteer role is back');
+  assert.ok(!PERSONA.includes('Stepping Stone House'), 'the volunteer role is off the CV');
+  // Work rights are off the CV and the site: E.D. redirects instead of stating
+  // a visa type or an expiry date.
+  assert.ok(!/485|2027|sponsorship needed/i.test(PERSONA), 'no visa facts');
+  assert.ok(/visa or work-rights questions/.test(PERSONA), 'visa questions are redirected');
+  assert.ok(!/485|2027/.test(STYLE_SHOTS.map((s) => s.assistant).join(' ')), 'no visa facts in the shots');
+  assert.ok(!/\(fixed-term|Java Backend\)/i.test(PERSONA), 'titles without qualifiers');
   assert.ok(PERSONA.includes('+61 0468 761 056'), 'the CV lists only the Australian number');
   assert.ok(!/\(\+86\)/.test(PERSONA), 'no mainland number on the English side');
   // The LangChain builds carry no employer on the English page; E.D. must

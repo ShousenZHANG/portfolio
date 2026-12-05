@@ -8,7 +8,7 @@ const MODEL_NAME = process.env.OPENAI_MODEL || "gpt-4o-mini";
 
 const CANDIDATE_RULES = {
   visaStatement:
-    "Candidate has 485 Graduate Visa with full work rights until 4 Sep 2027.",
+    "Candidate has full work rights in Australia; no sponsorship needed.",
 };
 
 // The mainland market has no visa dimension, so the zh prompt drops that axis

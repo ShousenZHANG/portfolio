@@ -97,12 +97,13 @@ export const en = {
     counter: {
         // Numbers stay data — CountUp animates `value`, `suffix` renders raw.
         // Each is a CV line: the five platforms the Corrs knowledge agent was
-        // piloted across; the two Copilot Studio agents published at Stepping
-        // Stone House and the 10+ staff using them; 100+ merged PRs.
+        // piloted across; the ~30 minutes of daily manual triage the Boomi log
+        // flow replaced; the 10+ tools wired into the ticket agent; 100+
+        // merged PRs.
         items: [
             { value: 5, prefix: "", suffix: "", label: "Enterprise Platforms Unified" },
-            { value: 2, prefix: "", suffix: "", label: "Copilot Agents Published" },
-            { value: 10, prefix: "", suffix: "+", label: "Staff Using My Agents" },
+            { value: 30, prefix: "~", suffix: "", label: "Minutes of Daily Triage Replaced" },
+            { value: 10, prefix: "", suffix: "+", label: "Tools Wired Into One Agent" },
             { value: 100, prefix: "", suffix: "+", label: "Open-source PRs Merged" },
         ],
     },
@@ -282,16 +283,7 @@ export const en = {
         // to them instead of restating their mechanics and figures.
         cards: [
             {
-                title: "AI Engineer (Volunteer) — Stepping Stone House",
-                date: "Jul 2026 – Aug 2026",
-                responsibilities: [
-                    "Published two Copilot Studio agents now used by 10+ staff, grounded in curated Markdown knowledge through MCP tool calls and purpose-built agent Skills.",
-                    "Automated audit archiving of Teams AI meeting notes: a weekly Power Automate flow pulls them through the Microsoft Graph meeting AI insights API and files them in SharePoint.",
-                ],
-                projects: [1],
-            },
-            {
-                title: "Junior Integration & Automation Analyst (Fixed-term) — Corrs Chambers Westgarth",
+                title: "Junior Integration & Automation Analyst — Corrs Chambers Westgarth",
                 date: "Mar 2026 – Jul 2026",
                 responsibilities: [
                     "Led the architecture of a trusted knowledge-management agent on Copilot Studio and Dataverse, piloted across five platforms.",
@@ -310,12 +302,12 @@ export const en = {
                 projects: [],
             },
             {
-                title: "Software Engineer (Java Backend) — Newtouch Software Co., Ltd.",
+                title: "Software Engineer — Newtouch Software Co., Ltd.",
                 date: "Aug 2022 – Apr 2023",
                 responsibilities: [
                     "Integration-tested Java CRUD APIs (Spring Boot, MyBatis, Oracle) for a bank’s core business platform, in a 20-person agile team.",
                 ],
-                projects: [4],
+                projects: [3],
             },
             {
                 title: "Bachelor of Engineering (Mechatronic) — Suzhou Institute of Technology, Jiangsu University of Science and Technology",
@@ -357,27 +349,6 @@ export const en = {
                         { t: "Dataverse data model", d: "The store the agent answers from" },
                         { t: "Copilot Studio agent", chips: ["Agent Skills"], d: "Each query loads only the context it needs" },
                         { t: "Trusted answers, AI-assisted review", d: "Staff query knowledge and submit articles", end: true },
-                    ],
-                },
-            },
-            {
-                title: "Copilot Agents for a Non-profit",
-                meta: "Stepping Stone House · Jul 2026 – Aug 2026",
-                description:
-                    "Two {Copilot Studio} agents now used by 10+ staff, grounded in curated Markdown knowledge through {MCP tool calls} and purpose-built agent Skills. The knowledge base comes from a {C#/Python desktop tool} that converts 15+ document, audio and web formats into agent-ready Markdown with MarkItDown, faster-whisper and Playwright.",
-                lead: { from: "Files in 15+ formats", to: "Agent-ready knowledge, used by 10+ staff" },
-                outcomes: [
-                    "Two agents built and published, grounded in curated knowledge rather than model memory",
-                    "A weekly Power Automate flow archives Teams AI meeting notes to SharePoint for audit",
-                ],
-                diagram: {
-                    label: "Knowledge pipeline",
-                    steps: [
-                        { t: "Source files", d: "Documents, audio and web pages — 15+ formats" },
-                        { t: "Desktop converter", chips: ["MarkItDown", "faster-whisper", "Playwright"] },
-                        { t: "Curated Markdown", d: "The agents’ curated knowledge base" },
-                        { t: "Copilot Studio agents", chips: ["MCP", "Agent Skills"] },
-                        { t: "Grounded answers", d: "Used by 10+ staff", end: true },
                     ],
                 },
             },
@@ -475,9 +446,9 @@ export const en = {
         // lines are prose and get written per locale. Geometry, categories and
         // edges live in data/skillGraph.js.
         nodes: {
-            copilotstudio: { label: "Copilot Studio", used: ["Corrs — trusted knowledge agent and reusable agent Skills", "Stepping Stone House — two published agents"] },
-            m365copilot: { label: "M365 Copilot", used: ["Teams AI meeting notes via the Graph meeting AI insights API"] },
-            pautomate: { label: "Power Automate", used: ["Weekly meeting-notes archiving flow", "Corrs daily log-triage agent flow"] },
+            copilotstudio: { label: "Copilot Studio", used: ["Corrs — trusted knowledge agent", "Reusable agent Skills shared across the firm’s agents"] },
+            m365copilot: { label: "M365 Copilot", used: ["Knowledge agent piloted across SharePoint and Loop"] },
+            pautomate: { label: "Power Automate", used: ["Daily log-triage agent flow — ~30 min/day saved", "Ingestion workflows for the knowledge agent"] },
             powerapps: { label: "Power Apps", used: ["Power Platform alongside Copilot Studio and Dataverse"] },
             dataverse: { label: "Dataverse", used: ["Corrs — the knowledge agent’s data model", "Ingestion workflows that keep answers verifiable"] },
             langchain: { label: "LangChain", used: ["Ticket agent — RAG pipeline and agent core", "Tool calling across 10+ troubleshooting tools"] },
@@ -485,7 +456,7 @@ export const en = {
             rag: { label: "RAG", used: ["Semantic search + metadata filters", "Answers cite document, section and tickets"] },
             nl2sql: { label: "NL2SQL", used: ["Day-long queues → minute-level self-service", "SQL constrained to the recalled schema"] },
             prompt: { label: "Prompt Eng.", used: ["Scenario-specific system prompts", "Fact checking and source attribution"] },
-            tools: { label: "Agent Tools", used: ["MCP tool calls in the Stepping Stone House agents", "Function calling — link tracing, monitoring, SAP checks"] },
+            tools: { label: "Agent Tools", used: ["Function calling and MCP", "Link tracing, monitoring, API health, SAP checks"] },
             embedding: { label: "Embedding", used: ["SOPs, docs and past tickets vectorised", "Warehouse metadata vectorised"] },
             milvus: { label: "Milvus", used: ["Ticket knowledge base, versioned sync", "Field and metric semantic index"] },
             es: { label: "Elasticsearch", used: ["Exact field-value index", "One leg of the hybrid recall"] },
@@ -553,7 +524,7 @@ export const en = {
         chips: [
             "What has he actually shipped?",
             "How does his NL2SQL agent work?",
-            "What's Eddy's visa status?",
+            "What did he build at Corrs?",
             "How do I get in touch with him?",
         ],
         panelAria: "E.D. — Eddy's AI assistant",
@@ -571,7 +542,7 @@ export const en = {
         // Phase labels rendered raw inside the thinking bubble.
         thinking: "thinking",
         transcribing: "transcribing",
-        inputPlaceholder: "Ask about Eddy — experience, visa, projects…",
+        inputPlaceholder: "Ask about Eddy — experience, projects, availability…",
         inputAria: "Ask E.D. a question",
         micAria: { listen: "Ask by voice", stop: "Stop listening" },
         sendAria: { send: "Send", stop: "Stop recording and send" },

@@ -28,10 +28,13 @@ test('buildPrompt includes JD and CV text', () => {
   assert.ok(prompt.includes('Eddy Zhang CV'));
 });
 
-test('buildPrompt includes the visa candidate rule', () => {
+test('buildPrompt states work rights without a visa type or expiry', () => {
+  // Work rights are off the CV and the site; the matcher still needs the fact
+  // to score eligibility, but a date it never sees cannot leak into a
+  // result line.
   const prompt = buildPrompt('JD', 'CV');
-  assert.ok(prompt.includes('485 Graduate Visa'));
-  assert.ok(prompt.includes('4 Sep 2027'));
+  assert.ok(prompt.includes('full work rights in Australia'));
+  assert.ok(!/485|2027/.test(prompt));
 });
 
 // ── repairJson ───────────────────────────────────────────────
