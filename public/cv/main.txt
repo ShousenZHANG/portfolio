@@ -50,7 +50,7 @@ Suzhou Institute of Technology, Jiangsu University of Science and Technology - B
 
 Skills & Certifications
 AI & Agents: LangChain, LangGraph, RAG, Function Calling, MCP, NL2SQL, Prompt & Context Engineering, Guardrails
-Microsoft 365: Microsoft 365 Copilot, Copilot Studio (Agents, Flows, Skills), Power Automate, Power Apps, Dataverse, Microsoft Graph
+Microsoft 365: M365 Copilot, Copilot Studio (Agents, Flows, Skills), Power Automate, Power Apps, Dataverse, Graph API
 Retrieval & Data: Embeddings, Milvus, Elasticsearch, Hybrid Retrieval, MySQL, MongoDB, Oracle, SQL
 Engineering: Python (Pydantic, pytest, mypy), Java, Spring Boot, MyBatis, C#, Redis, RabbitMQ, Docker, Linux
 Integration: Boomi, ServiceNow, REST APIs
